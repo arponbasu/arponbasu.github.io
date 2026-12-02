@@ -28,6 +28,16 @@
  */
 
 
+/* Self-hosted Palatino-style font; show the local fallback while it loads. */
+@font-face {
+  font-family: "TeX Gyre Pagella";
+  src: url("../fonts/tex-gyre-pagella/texgyrepagella-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+
 /*
  * Global resets
  *
@@ -42,12 +52,12 @@ body {
 
 html {
   /* font-family: "PT Serif", Georgia, "Times New Roman", serif; */
-  font-family: "Palatino Linotype W02";
+  font-family: "TeX Gyre Pagella", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
 }
 
 h1, h2, h3, h4, h5, h6 {
   /* font-family: "PT Sans", Helvetica, Arial, sans-serif; */
-  font-family: "Palatino Linotype W02";
+  font-family: "TeX Gyre Pagella", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   font-weight: 400;
   color: #313131;
   letter-spacing: -.025rem;
@@ -151,7 +161,7 @@ h1, h2, h3, h4, h5, h6 {
   visibility: hidden;
   overflow-y: auto;
   /* font-family: "PT Sans", Helvetica, Arial, sans-serif; */
-  font-family: "Palatino Linotype W02";
+  font-family: "TeX Gyre Pagella", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   font-size: .875rem; /* 15px */
   color: rgba(255,255,255,.6);
   background-color: #202020;
@@ -372,7 +382,7 @@ a.sidebar-nav-item:focus {
   margin-left: -1rem;
   margin-right: -1rem;
   /* font-family: "PT Sans", Helvetica, Arial, sans-serif; */
-  font-family: "Palatino Linotype W02";
+  font-family: "TeX Gyre Pagella", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   color: #ccc;
   text-align: center;
 }
