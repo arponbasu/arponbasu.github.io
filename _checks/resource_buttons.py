@@ -39,7 +39,7 @@ INSPECT = r'''() => {
     const bg=luminance(c.backgroundColor), fg=luminance(c.color);
     const contrast=(Math.max(bg,fg)+.05)/(Math.min(bg,fg)+.05);
     if(contrast < 4.5) problems.push('text contrast: '+el.textContent);
-    if(!el.closest('.resource-buttons--profiles') && c.color !== 'rgb(255, 255, 255)') problems.push('resource text is not white: '+el.textContent);
+    if(bg < .65 || fg >= bg) problems.push('expected pastel fill with darker text: '+el.textContent);
     if(c.backgroundColor === 'rgba(0, 0, 0, 0)') problems.push('missing fill: '+el.textContent);
     if(parseFloat(c.borderRadius) < 2) problems.push('missing rounding: '+el.textContent);
     if(b.left < -.5 || b.right > innerWidth+.5 || b.left < p.left-.5 || b.right > p.right+.5) problems.push('overflow: '+el.textContent);
@@ -48,6 +48,13 @@ INSPECT = r'''() => {
     if(el.scrollWidth > el.clientWidth+1) problems.push('clipped label: '+el.textContent);
     return {label:el.textContent.trim(),color:c.color,background:c.backgroundColor,radius:c.borderRadius,font:c.fontFamily,height:Number(b.height.toFixed(2))};
   });
+  for(const category of ['arxiv', 'eccc']) {
+    const colors = new Set([...document.querySelectorAll('.resource-button--'+category)].map(el => {
+      const c=getComputedStyle(el);
+      return c.backgroundColor+' / '+c.color;
+    }));
+    if(colors.size>1) problems.push('inconsistent '+category+' colors across heading and content');
+  }
   const groups = [...document.querySelectorAll('.resource-buttons')];
   let wrapped = 0;
   for(const group of groups) {
