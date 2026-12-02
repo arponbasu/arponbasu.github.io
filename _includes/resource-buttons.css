@@ -3,9 +3,22 @@
   display: inline;
 }
 
+.publications-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.publications-heading > h1 {
+  min-width: 0;
+  margin: 0;
+}
+
 .resource-buttons--profiles {
-  display: block;
-  margin: 0.35rem 0 1.25rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .resource-button,
@@ -19,7 +32,7 @@
   border: 0;
   border-radius: 0.2em;
   background-color: var(--resource-button-bg, #5b6480);
-  color: #fff;
+  color: var(--resource-button-fg, #fff);
   font: inherit;
   font-family: sans-serif, 'Open Sans';
   font-size: 0.875em;
@@ -41,7 +54,7 @@
 
 .resource-button:hover,
 .resource-button:focus {
-  color: #fff;
+  color: var(--resource-button-fg, #fff);
   text-decoration: none;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
 }
@@ -58,5 +71,26 @@
 .resource-button--slides { --resource-button-bg: #007f99; }
 .resource-button--poster { --resource-button-bg: #ca2186; }
 .resource-button--description { --resource-button-bg: #6750d8; }
-.resource-button--document,
-.resource-button--profile { --resource-button-bg: #5b6480; }
+.resource-button--document { --resource-button-bg: #5b6480; }
+
+/* Quiet profile links: pastel fills with readable, matching darker text. */
+.resource-button--profile {
+  --resource-button-bg: #eee7f7;
+  --resource-button-fg: #665080;
+}
+.resource-button--scholar {
+  --resource-button-bg: #e8eefb;
+  --resource-button-fg: #405985;
+}
+.resource-buttons--profiles .resource-button--arxiv {
+  --resource-button-bg: #f9e5e9;
+  --resource-button-fg: #914358;
+}
+.resource-buttons--profiles .resource-button--eccc {
+  --resource-button-bg: #e5f2eb;
+  --resource-button-fg: #386b51;
+}
+.resource-button--orcid {
+  --resource-button-bg: #edf2de;
+  --resource-button-fg: #596b35;
+}

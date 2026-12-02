@@ -32,10 +32,14 @@ INSPECT = r'''() => {
   const snapshots = [...document.querySelectorAll('.resource-button')].map(el => {
     const c = getComputedStyle(el), b = el.getBoundingClientRect();
     const p = el.parentElement.getBoundingClientRect();
-    const rgb = c.backgroundColor.match(/[\d.]+/g).slice(0,3).map(Number);
-    const linear = rgb.map(v => { v/=255; return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4; });
-    const contrast = 1.05/(.2126*linear[0]+.7152*linear[1]+.0722*linear[2]+.05);
-    if(c.color !== 'rgb(255, 255, 255)' || contrast < 4.5) problems.push('text contrast: '+el.textContent);
+    const luminance = color => {
+      const linear = color.match(/[\d.]+/g).slice(0,3).map(Number).map(v => { v/=255; return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4; });
+      return .2126*linear[0]+.7152*linear[1]+.0722*linear[2];
+    };
+    const bg=luminance(c.backgroundColor), fg=luminance(c.color);
+    const contrast=(Math.max(bg,fg)+.05)/(Math.min(bg,fg)+.05);
+    if(contrast < 4.5) problems.push('text contrast: '+el.textContent);
+    if(!el.closest('.resource-buttons--profiles') && c.color !== 'rgb(255, 255, 255)') problems.push('resource text is not white: '+el.textContent);
     if(c.backgroundColor === 'rgba(0, 0, 0, 0)') problems.push('missing fill: '+el.textContent);
     if(parseFloat(c.borderRadius) < 2) problems.push('missing rounding: '+el.textContent);
     if(b.left < -.5 || b.right > innerWidth+.5 || b.left < p.left-.5 || b.right > p.right+.5) problems.push('overflow: '+el.textContent);
@@ -61,6 +65,12 @@ INSPECT = r'''() => {
       if(b.y>a.y && b.y<a.bottom-.5) problems.push('overlapping wrapped tags');
     }
     if(gaps.length>1 && Math.max(...gaps)-Math.min(...gaps)>1) problems.push('uneven horizontal gaps');
+  }
+  const header=document.querySelector('.publications-heading');
+  if(header && innerWidth>=1280) {
+    const title=header.querySelector('h1').getBoundingClientRect();
+    const profiles=header.querySelector('.resource-buttons--profiles').getBoundingClientRect();
+    if(profiles.left < title.right || profiles.top >= title.bottom) problems.push('desktop profile links are not beside heading');
   }
   return {buttons:snapshots.length,groups:groups.length,wrapped,problems,snapshots,
     inlineStyle:!!document.head.querySelector('#resource-button-styles'),fontReady:document.fonts.status};

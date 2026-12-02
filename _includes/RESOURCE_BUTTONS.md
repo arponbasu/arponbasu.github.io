@@ -20,8 +20,15 @@ A standalone link can use the button classes directly. Use `<br>` after the
 group only when the following content (such as authors) belongs on a new line.
 
 Available category suffixes: `arxiv` (raspberry), `eccc` (emerald), `talk` (violet),
-`slides` (turquoise), `poster` (pink), `description` (indigo), `document` and
-`profile` (slate). Use `talk` for every talk or presentation, whatever the venue.
+`slides` (turquoise), `poster` (pink), `description` (indigo), `document` (slate),
+and `profile` (pastel lavender). Use `talk` for every talk or presentation,
+whatever the venue.
+
+The Publications heading uses a wrapping `.publications-heading` container so
+the title and profiles share a line when space permits. Its
+`.resource-buttons--profiles` group gives arXiv and ECCC softer profile colors;
+`resource-button--scholar` and `resource-button--orcid` supply blue and sage
+pastels. These links use darker matching text for contrast on the pale fills.
 
 For an action such as opening a description, use a real `<button type="button">`
 with the same classes. The controls in `notes.html` show how to set
