@@ -37,23 +37,30 @@ INSPECT = r'''() => {
     const contrast = 1.05/(.2126*linear[0]+.7152*linear[1]+.0722*linear[2]+.05);
     if(c.color !== 'rgb(255, 255, 255)' || contrast < 4.5) problems.push('text contrast: '+el.textContent);
     if(c.backgroundColor === 'rgba(0, 0, 0, 0)') problems.push('missing fill: '+el.textContent);
-    if(parseFloat(c.borderRadius) < 4) problems.push('missing rounding: '+el.textContent);
+    if(parseFloat(c.borderRadius) < 2) problems.push('missing rounding: '+el.textContent);
     if(b.left < -.5 || b.right > innerWidth+.5 || b.left < p.left-.5 || b.right > p.right+.5) problems.push('overflow: '+el.textContent);
-    if(matchMedia('(pointer: coarse), (max-width: 48em)').matches && b.height < 43.9) problems.push('small touch target: '+el.textContent);
+    if(c.fontFamily !== getComputedStyle(el.parentElement).fontFamily) problems.push('typeface differs from text: '+el.textContent);
+    if(parseFloat(c.paddingTop)+parseFloat(c.paddingBottom) > parseFloat(c.fontSize)*.5 || parseFloat(c.minHeight) > parseFloat(c.fontSize)*1.5) problems.push('oversized tag: '+el.textContent);
     if(el.scrollWidth > el.clientWidth+1) problems.push('clipped label: '+el.textContent);
-    return {label:el.textContent.trim(),color:c.color,background:c.backgroundColor,radius:c.borderRadius,font:c.fontFamily,height:b.height};
+    return {label:el.textContent.trim(),color:c.color,background:c.backgroundColor,radius:c.borderRadius,font:c.fontFamily,height:Number(b.height.toFixed(2))};
   });
   const groups = [...document.querySelectorAll('.resource-buttons')];
   let wrapped = 0;
   for(const group of groups) {
     const c = getComputedStyle(group), boxes = [...group.children].map(e=>e.getBoundingClientRect());
-    if(c.display !== 'flex' || c.flexWrap !== 'wrap') problems.push('non-wrapping group');
+    if(!group.classList.contains('resource-buttons--profiles') && c.display !== 'inline') problems.push('tags are not inline with title');
     if(new Set(boxes.map(b=>b.y.toFixed(2))).size > 1) wrapped++;
+    const gaps=[];
     for(let i=1;i<boxes.length;i++) {
       const a=boxes[i-1], b=boxes[i];
-      if(Math.abs(a.y-b.y)<.5 && Math.abs((b.x-a.right)-parseFloat(c.columnGap))>1) problems.push('uneven horizontal gap');
-      if(b.y>a.y && b.y-a.bottom < parseFloat(c.rowGap)-1) problems.push('insufficient row gap');
+      if(Math.abs(a.y-b.y)<.5) {
+        const gap=b.x-a.right;
+        gaps.push(gap);
+        if(gap<2 || gap>parseFloat(c.fontSize)*.75) problems.push('awkward horizontal gap');
+      }
+      if(b.y>a.y && b.y<a.bottom-.5) problems.push('overlapping wrapped tags');
     }
+    if(gaps.length>1 && Math.max(...gaps)-Math.min(...gaps)>1) problems.push('uneven horizontal gaps');
   }
   return {buttons:snapshots.length,groups:groups.length,wrapped,problems,snapshots,
     inlineStyle:!!document.head.querySelector('#resource-button-styles'),fontReady:document.fonts.status};
@@ -110,8 +117,14 @@ async def main():
                             assert await button.get_attribute('aria-expanded') == 'false'
                         if width == 390:
                             await page.reload(wait_until='domcontentloaded')
+                            before_frame = await page.evaluate(INSPECT)
+                            await page.evaluate('() => new Promise(requestAnimationFrame)')
                             again = await page.evaluate(INSPECT)
-                            assert first['snapshots'] == again['snapshots'], (engine, name, 'first load differs from reload')
+                            if before_frame['snapshots'] != again['snapshots']:
+                                changes = [(a,b) for a,b in zip(before_frame['snapshots'], again['snapshots']) if a != b]
+                                print('Reload layout settled before paint:', engine, name, json.dumps(changes[:2]), flush=True)
+                            changes = [(a,b) for a,b in zip(first['snapshots'], again['snapshots']) if a != b]
+                            assert not changes, (engine, name, 'first painted frame differs from reload', changes[:2])
                         results.append({
                             'engine': engine, 'page': name, 'width': width,
                             'buttons': first['buttons'], 'groups': first['groups'],
