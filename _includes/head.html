@@ -24,6 +24,12 @@
   <link rel="stylesheet" href="{{ site.baseurl }}/public/css/lanyon.css">
   <link rel="stylesheet" href="{{ site.baseurl }}/public/css/my.css">
 
+  <!-- Include shared button CSS at build time: styled on the first visit,
+       with no extra network request or dependency on JavaScript or cache. -->
+  <style id="resource-button-styles">
+    {% include resource-buttons.css %}
+  </style>
+
   <!-- Icons -->
   <link rel="apple-touch-icon-precomposed" sizes="144x144" href="{{ site.baseurl }}/public/apple-touch-icon-precomposed.png">
   <link rel="shortcut icon" href="{{ site.baseurl }}/public/favicon.ico">
@@ -33,4 +39,5 @@
 
   
 </head>
+
 

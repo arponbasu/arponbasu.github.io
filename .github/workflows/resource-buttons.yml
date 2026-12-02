@@ -1,0 +1,45 @@
+name: Check resource buttons
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '_includes/**'
+      - '_layouts/**'
+      - 'public/css/**'
+      - 'publications.html'
+      - 'notes.html'
+      - 'teach.md'
+      - '_checks/resource_buttons.py'
+      - '.github/workflows/resource-buttons.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mobile-and-first-load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out website
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build the actual GitHub Pages output
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697
+        with:
+          source: ./
+          destination: ./_site
+      - name: Install browser checks
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium webkit
+      - name: Check mobile layout, controls, and cold-load styling
+        run: python _checks/resource_buttons.py --site _site --output "$RUNNER_TEMP/resource-button-checks"
+      - name: Save screenshots and measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: resource-button-checks
+          path: ${{ runner.temp }}/resource-button-checks
+          retention-days: 7
+          if-no-files-found: warn

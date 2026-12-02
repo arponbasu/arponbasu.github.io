@@ -3,20 +3,28 @@ layout: page
 title: Writings
 ---
 Here are some expository writings of mine over the years. Scroll below to find some more writings from my high school days.<br>
-Click on the links to get the PDFs, and click on the "Description" tag to get a brief abstract of the write-up.
+Click on the links to get the PDFs, and click on the "Description" button to get a brief abstract of the write-up.
 
 <h2>Graduate Writings</h2>
 <ol type="1" reversed>
     <li>
-        <a href="./notes/buser_report.pdf" target="_blank">Buser's Inequality for Abelian Cayley Graphs</a> <a style="cursor: pointer;" onclick='myFunction("buser_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a>  <a href="./notes/buser_slides.pdf" target="_blank"><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Slides)</span></a> <a href="https://drive.google.com/file/d/10ouYOH9OBqEhnweQDCHxpia_qdWK5Gmy/view" target="_blank"><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Presentation)</span></a>  <br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="buser_desc">
+        <a href="./notes/buser_report.pdf" target="_blank">Buser's Inequality for Abelian Cayley Graphs</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="buser_desc" onclick="myFunction('buser_desc', this)">Description</button>
+            <a class="resource-button resource-button--slides" href="./notes/buser_slides.pdf" target="_blank" rel="noopener">Slides</a>
+            <a class="resource-button resource-button--talk" href="https://drive.google.com/file/d/10ouYOH9OBqEhnweQDCHxpia_qdWK5Gmy/view" target="_blank" rel="noopener">Presentation</a>
+        </span>
+        <div class="descbox" style="display: none;" id="buser_desc">
             This is a self-contained expository note on Buser's inequality for Abelian Cayley Graphs, following the <a href="https://lucatrevisan.wordpress.com/2021/10/08/arv-on-abelian-cayley-graphs/" target="_blank">blog</a> <a href="https://lucatrevisan.wordpress.com/2021/10/07/buser-inequalities-in-graphs/" target="_blank">posts</a> written by <a href="https://lucatrevisan.github.io/" target="_blank">Luca Trevisan</a> describing the proof of Buser's inequality due to himself and <a href="https://homes.cs.washington.edu/~shayan/" target="_blank">Shayan Oveis Gharan</a>.<br>
             This write-up is joint work with Rohit Agarwal and <a href="https://anand-10-prog.github.io/" target="_blank">Anand Brahmbhatt</a>.
         </div>
     </li>
   <li>
-        <a href="./notes/Matrix_Sparsification_and_Applications.pdf" target="_blank">Matrix Sparsification from a Discrepancy Theoretic POV</a> <a style="cursor: pointer;" onclick='myFunction("matspar_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="matspar_desc">
+        <a href="./notes/Matrix_Sparsification_and_Applications.pdf" target="_blank">Matrix Sparsification from a Discrepancy Theoretic POV</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="matspar_desc" onclick="myFunction('matspar_desc', this)">Description</button>
+        </span>
+        <div class="descbox" style="display: none;" id="matspar_desc">
             This is a self-contained expository note on Matrix Sparsification from a Discrepancy Theoretic point of view, following the <a href="https://epubs.siam.org/doi/10.1137/1.9781611978315.24" target="_blank">paper</a> by Lau, Wang and Zhou. This extends the "deterministic discrepancy walk" framework due to <a href="https://epubs.siam.org/doi/10.1137/1.9781611977554.ch66" target="_blank">Pesenti and Vladu</a> to sparsify sums of symmetric matrices. The discrepancy walk framework should be viewed as a generalization of the barrier function method of <a href="https://epubs.siam.org/doi/10.1137/090772873" target="_blank">Batson, Spielman and Srivastava</a>.<br>
             This write-up is joint work with <a href="https://www.math.princeton.edu/people/stefan-tudose" target="_blank">Ștefan Tudose</a>.
         </div>
@@ -26,112 +34,171 @@ Click on the links to get the PDFs, and click on the "Description" tag to get a 
 <h2>Undergraduate Writings</h2>
 <ol type="1" reversed>
     <li>
-        <a href="./notes/log_concave_polynomials.pdf" target="_blank">Log-Concave Polynomials</a> <a style="cursor: pointer;" onclick='myFunction("log-conc_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="log-conc_desc">
+        <a href="./notes/log_concave_polynomials.pdf" target="_blank">Log-Concave Polynomials</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="log-conc_desc" onclick="myFunction('log-conc_desc', this)">Description</button>
+        </span>
+        <div class="descbox" style="display: none;" id="log-conc_desc">
             Prepared an expository report on the technique of log-concave polynomials, especially as pioneered by <a href="https://homes.cs.washington.edu/~shayan/" target="_blank">Shayan Oveis Gharan</a>, <a href="https://nimaanari.com/" target="_blank">Nima Anari</a>, <a href="https://dblp.org/pid/230/3619.html" target="_blank">Kuikui Liu</a>, and <a href="https://sites.math.washington.edu/~vinzant/" target="_blank">Cynthia Vinzant</a>. Covered a proof of Mason's conjecture, and deterministic and randomized matroid base counting algorithms, including a proof of the Mihail-Vazirani conjecture. 
         </div>
     </li>
     <li>
-        <a href="./notes/SoS.pdf" target="_blank">Sum-of-Squares Hierarchy</a> <a style="cursor: pointer;" onclick='myFunction("sos_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="sos_desc">
+        <a href="./notes/SoS.pdf" target="_blank">Sum-of-Squares Hierarchy</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="sos_desc" onclick="myFunction('sos_desc', this)">Description</button>
+        </span>
+        <div class="descbox" style="display: none;" id="sos_desc">
             Prepared a report of the Sum-of-Squares Hierarchy from <a href="http://www.cs.cmu.edu/~praveshk/" target="_blank">Pravesh Kothari</a>'s <a href="https://www.youtube.com/playlist?list=PL3NB_Sd9CrX-6CeApf12demgpe2PO4k8c" target="_blank">lecture series</a> on the same, and covered Goemans-Williamson's Max-Cut algorithm, Nesterov's π/2-theorem, Arora-Rao-Vazirani's conductance algorithm, Global Correlation Rounding, Grigoriev's lower bounds on the k-XOR problem through SoS, and SoS vs. spectral refutation algorithms.<br>
             Some of the content, and style, was inspired by Amit Rajaraman's <a href="https://github.com/amitrajaraman/notes/blob/main/sos/main.pdf" target="_blank">notes</a> on the same.
         </div>
     </li>
     <li>
-        <a href="./notes/percolation_theory.pdf" target="_blank">Percolation Theory</a> <a style="cursor: pointer;" onclick='myFunction("perc_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="perc_desc">
+        <a href="./notes/percolation_theory.pdf" target="_blank">Percolation Theory</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="perc_desc" onclick="myFunction('perc_desc', this)">Description</button>
+        </span>
+        <div class="descbox" style="display: none;" id="perc_desc">
             Exposited the calculation of the critical probability for Bernoulli percolation on ℤ², one of the most fundamental results of percolation theory.
         </div>
     </li>
     <li>
-        <a href="./notes/Coding_Theory.pdf" target="_blank">Coding Theory</a> <a style="cursor: pointer;" onclick='myFunction("coding-theory_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="coding-theory_desc">
+        <a href="./notes/Coding_Theory.pdf" target="_blank">Coding Theory</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="coding-theory_desc" onclick="myFunction('coding-theory_desc', this)">Description</button>
+        </span>
+        <div class="descbox" style="display: none;" id="coding-theory_desc">
             Prepared a report on coding theory from Guruswami, Rudra, and Sudan's book on the same, and covered Derivative, Folded Reed-Solomon codes, Algebraic-Geometric Codes, and BCH codes, and also covered List Decoding of Reed-Solomon codes, Elias-Bassalygo and Johnson bounds.
         </div>
     </li>
     <li>
-        <a href="./notes/Boolean_Function_Analysis.pdf" target="_blank">Boolean Function Analysis</a> <a style="cursor: pointer;" onclick='myFunction("bfa_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="bfa_desc">
+        <a href="./notes/Boolean_Function_Analysis.pdf" target="_blank">Boolean Function Analysis</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="bfa_desc" onclick="myFunction('bfa_desc', this)">Description</button>
+        </span>
+        <div class="descbox" style="display: none;" id="bfa_desc">
             Prepared a report on Boolean Function Analysis from <a href="https://www.cs.cmu.edu/~odonnell/" target="_blank">Ryan O'Donnell</a>'s <a href="https://arxiv.org/abs/2105.10386" target="_blank">book</a> and <a href="https://www.youtube.com/playlist?list=PLm3J0oaFux3YypJNaF6sRAf2zC1QzMuTA" target="_blank">lecture series</a> on the same, covering the BLR Test, Arrow's theorem, KKL theorem, hypercontractivity on the boolean hypercube, and the Margulis-Russo formula.
         </div>
     </li>
     <li>
-        <a href="./notes/geocon.pdf" target="_blank">Geodesic Convexity</a> <a style="cursor: pointer;" onclick='myFunction("geocon_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a> <a href="./notes/geocon_slides.pdf" target="_blank"><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Slides)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="geocon_desc">
+        <a href="./notes/geocon.pdf" target="_blank">Geodesic Convexity</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="geocon_desc" onclick="myFunction('geocon_desc', this)">Description</button>
+            <a class="resource-button resource-button--slides" href="./notes/geocon_slides.pdf" target="_blank" rel="noopener">Slides</a>
+        </span>
+        <div class="descbox" style="display: none;" id="geocon_desc">
             Studied geodesic convexity from Nisheeth Vishnoi's <a href="https://arxiv.org/abs/1806.06373" target="_blank">exposition</a> and Nicolas Boumal's <a href="https://www.nicolasboumal.net/book/IntroOptimManifolds_Boumal_2023.pdf" target="_blank">book</a> on the same. Stated the Geodesic equation, calculated geodesics for the positive orthant, and the space of symmetric positive definite matrices equipped with the affine-invariant metric. Stated and proved theorems about geodesic convexity and Riemannian gradient descent. Gave examples of geodesically convex functions on aforementioned manifolds, and explored applications in calculating the Brascamp-Lieb constant, and operator capacity for square operators.
         </div>
     </li>
     <li>
-        <a href="./notes/quantum_computing.pdf" target="_blank">Quantum Computing</a> <a style="cursor: pointer;" onclick='myFunction("quant_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="quant_desc">
+        <a href="./notes/quantum_computing.pdf" target="_blank">Quantum Computing</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="quant_desc" onclick="myFunction('quant_desc', this)">Description</button>
+        </span>
+        <div class="descbox" style="display: none;" id="quant_desc">
             Studied the basics of quantum computation from <a href="https://www.scottaaronson.com/qclec.pdf" target="_blank">Scott Aaronson</a> and <a href="https://cs.cmu.edu/~odonnell/quantum15/QuantumComputationScribeNotesByRyanODonnellAndJohnWright.pdf" target="_blank">Ryan O'Donnell and John Wright's</a> notes on the same. 
         </div>
     </li>
     <li>
-        <a href="./notes/Dirichlet_Energy.pdf" target="_blank">Dirichlet Energy</a> <a style="cursor: pointer;" onclick='myFunction("de_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a> <a href="./notes/Dirichlet_Energy_Slides.pdf" target="_blank"><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Slides)</span></a> <a href="./notes/Dirichlet_Energy_Advanced.pdf" target="_blank"><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Advanced)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="de_desc">
+        <a href="./notes/Dirichlet_Energy.pdf" target="_blank">Dirichlet Energy</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="de_desc" onclick="myFunction('de_desc', this)">Description</button>
+            <a class="resource-button resource-button--slides" href="./notes/Dirichlet_Energy_Slides.pdf" target="_blank" rel="noopener">Slides</a>
+            <a class="resource-button resource-button--document" href="./notes/Dirichlet_Energy_Advanced.pdf" target="_blank" rel="noopener">Advanced</a>
+        </span>
+        <div class="descbox" style="display: none;" id="de_desc">
             Studied the use of Dirichlet Forms on reversible ergodic Markov chains to derive bounds regarding their relaxation time from <a href="https://www.stat.berkeley.edu/users/aldous/RWG/book.html" target="_blank">this</a> monograph by Aldous and Fill.<br>
             More than a year later, I revisited this topic again, and understood it better. I rewrote some of the earlier material, and formally introduced the Poincaré and Modified Log-Sobolev constants. 
         </div>
     </li>
     <li>
-        <a href="./notes/Stochastic_Differential_Equations.pdf" target="_blank">Stochastic Differential Equations</a> <a style="cursor: pointer;" onclick='myFunction("stochdiff_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="stochdiff_desc">
+        <a href="./notes/Stochastic_Differential_Equations.pdf" target="_blank">Stochastic Differential Equations</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="stochdiff_desc" onclick="myFunction('stochdiff_desc', this)">Description</button>
+        </span>
+        <div class="descbox" style="display: none;" id="stochdiff_desc">
             Covered the basics of Itô calculus and stochastic differential equations (from <a href="https://link.springer.com/book/10.1007/978-3-642-14394-6" target="_blank">Bernt Øksendal's book</a> on the same), and prepared a "cheatsheet" of sorts, summarizing the main notions and formulae.
         </div>
     </li>
     <li>
-        <a href="./notes/reptheo.pdf" target="_blank">Representation Theory</a> <a style="cursor: pointer;" onclick='myFunction("reptheo_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="reptheo_desc">
+        <a href="./notes/reptheo.pdf" target="_blank">Representation Theory</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="reptheo_desc" onclick="myFunction('reptheo_desc', this)">Description</button>
+        </span>
+        <div class="descbox" style="display: none;" id="reptheo_desc">
             Studied Representation Theory from <a href="https://users.metu.edu.tr/sozkap/513-2013/Steinberg.pdf" target="_blank">Steinberg</a>'s book. Covered character theory for finite groups (and computed character tables for the quaternion and dihedral groups), and Fourier analysis over finite groups. Calculated the eigenvalues of Cayley graphs as an application.
         </div>
     </li>
     <li>
-        <a href="./notes/infgal.pdf" target="_blank">Infinite Galois Theory</a> <a style="cursor: pointer;" onclick='myFunction("infgal_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="infgal_desc">
+        <a href="./notes/infgal.pdf" target="_blank">Infinite Galois Theory</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="infgal_desc" onclick="myFunction('infgal_desc', this)">Description</button>
+        </span>
+        <div class="descbox" style="display: none;" id="infgal_desc">
             Covered Krull topology, the Galois correspondence for infinite Galois groups, included a brief introduction to profinite groups and showed that all Galois groups are profinite.
         </div>
     </li>
     <li>
-        <a href="./notes/Galois_Theory_Exercises.pdf" target="_blank">Galois Theory Solved Exercises</a> <a style="cursor: pointer;" onclick='myFunction("galte_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="galte_desc">
+        <a href="./notes/Galois_Theory_Exercises.pdf" target="_blank">Galois Theory Solved Exercises</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="galte_desc" onclick="myFunction('galte_desc', this)">Description</button>
+        </span>
+        <div class="descbox" style="display: none;" id="galte_desc">
             Solved an exhaustive variety of field theory and Galois theory exercises from <a href="https://math24.files.wordpress.com/2013/02/algebra-serge-lang.pdf" target="_blank">Lang</a>'s <em>Graduate Algebra</em>.
         </div>
     </li>
     <li>
-        <a href="./notes/Group_Theory_Exercises.pdf" target="_blank">Group Theory Solved Exercises</a> <a style="cursor: pointer;" onclick='myFunction("gte_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="gte_desc">
+        <a href="./notes/Group_Theory_Exercises.pdf" target="_blank">Group Theory Solved Exercises</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="gte_desc" onclick="myFunction('gte_desc', this)">Description</button>
+        </span>
+        <div class="descbox" style="display: none;" id="gte_desc">
             Solved an exhaustive variety of group theory and ring theory exercises from <a href="https://marinazahara22.files.wordpress.com/2013/10/i-n-herstein-topics-in-algebra-2nd-edition-1975-wiley-international-editions-john-wiley-and-sons-wie-1975.pdf" target="_blank">I.N. Herstein</a> and <a href="https://handoutset.com/wp-content/uploads/2022/07/Abstract-Algebra-3rd-Edition-David-S.-Dummit-Richard-M.-Foote.pdf" target="_blank">Dummit and Foote</a>'s classic books on the same.
         </div>
     </li>
     <li>
-        <a href="./notes/Graham_Pollak_Survey.pdf" target="_blank">The Graham-Pollak Theorem</a> <a style="cursor: pointer;" onclick='myFunction("graham-pollak_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="graham-pollak_desc">
+        <a href="./notes/Graham_Pollak_Survey.pdf" target="_blank">The Graham-Pollak Theorem</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="graham-pollak_desc" onclick="myFunction('graham-pollak_desc', this)">Description</button>
+        </span>
+        <div class="descbox" style="display: none;" id="graham-pollak_desc">
             Made a brief survey of the Graham-Pollak theorem and various associated results, such as Alon's bounds on t-biclique coverings of complete graphs, and the Szemerédi-Katona theorem.
         </div>
     </li>
     <li>
-        <a href="./notes/Goldreich_Levin.pdf" target="_blank">The Goldreich-Levin Theorem</a> <a style="cursor: pointer;" onclick='myFunction("gl_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a> <a href="./notes/GL_Slides.pdf" target="_blank"><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Slides)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="gl_desc">
+        <a href="./notes/Goldreich_Levin.pdf" target="_blank">The Goldreich-Levin Theorem</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="gl_desc" onclick="myFunction('gl_desc', this)">Description</button>
+            <a class="resource-button resource-button--slides" href="./notes/GL_Slides.pdf" target="_blank" rel="noopener">Slides</a>
+        </span>
+        <div class="descbox" style="display: none;" id="gl_desc">
             Studied the proof of the Goldreich-Levin theorem, and presented it.
         </div>
     </li>
     <li>
-        <a href="./notes/BTP_thesis.pdf" target="_blank">Exact Exponential Algorithms</a> <a style="cursor: pointer;" onclick='myFunction("eea_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a> <a href="./notes/BTP_slides.pdf" target="_blank"><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Slides)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="eea_desc">
+        <a href="./notes/BTP_thesis.pdf" target="_blank">Exact Exponential Algorithms</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="eea_desc" onclick="myFunction('eea_desc', this)">Description</button>
+            <a class="resource-button resource-button--slides" href="./notes/BTP_slides.pdf" target="_blank" rel="noopener">Slides</a>
+        </span>
+        <div class="descbox" style="display: none;" id="eea_desc">
             Studied Zamir's work on breaking the 2ⁿ-barrier for 5-coloring, in the process picking up tools such as Yates' fast zeta transform, and inclusion-exclusion methods for improving exponential algorithms, and presented it.
         </div>
     </li>
     <li>
-        <a href="./notes/EF_Games.pdf" target="_blank">Ehrenfeucht-Fraïssé games</a> <a style="cursor: pointer;" onclick='myFunction("efgames_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="efgames_desc">
+        <a href="./notes/EF_Games.pdf" target="_blank">Ehrenfeucht-Fraïssé games</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="efgames_desc" onclick="myFunction('efgames_desc', this)">Description</button>
+        </span>
+        <div class="descbox" style="display: none;" id="efgames_desc">
             Explored the Methodology theorem and Hanf's theorem (and their applications in proving the non-FO expressibility of various predicates) from the book <a href="https://link.springer.com/book/10.1007/978-1-4612-0539-5" target="_blank">Descriptive Complexity</a> by Neil Immerman.
         </div>
     </li>
     <li>
-        <a href="./notes/DFA_trick.pdf" target="_blank">A DFA Trick</a> <a style="cursor: pointer;" onclick='myFunction("dfa_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="dfa_desc">
+        <a href="./notes/DFA_trick.pdf" target="_blank">A DFA Trick</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="dfa_desc" onclick="myFunction('dfa_desc', this)">Description</button>
+        </span>
+        <div class="descbox" style="display: none;" id="dfa_desc">
             I came up with a useful trick to prove the regularity of languages, which simplifies many typical exercises in an automata theory course.
         </div>
     </li>
@@ -140,32 +207,47 @@ Click on the links to get the PDFs, and click on the "Description" tag to get a 
 <h2>High School and Early Undergraduate Writings</h2>
 <ol type="1" reversed>
     <li>
-        <a href="./High_School/Dense_divisors_of_a_null_matrix.pdf" target="_blank">Dense Divisors of the Null Matrix</a> <a style="cursor: pointer;" onclick='myFunction("ddnllm_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="ddnllm_desc">
+        <a href="./High_School/Dense_divisors_of_a_null_matrix.pdf" target="_blank">Dense Divisors of the Null Matrix</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="ddnllm_desc" onclick="myFunction('ddnllm_desc', this)">Description</button>
+        </span>
+        <div class="descbox" style="display: none;" id="ddnllm_desc">
             Proved quick bound regarding the density (defined as the number of non-zero entries of a matrix divided by the size of total number of entries in the matrix) of matrices which multiply with each other to give the null matrix.        
         </div>
     </li>
     <li>
-        <a href="./High_School/A_Number_Theory_Theorem.pdf" target="_blank">A Number Theoretic Identity</a> <a style="cursor: pointer;" onclick='myFunction("ntt_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="ntt_desc">
+        <a href="./High_School/A_Number_Theory_Theorem.pdf" target="_blank">A Number Theoretic Identity</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="ntt_desc" onclick="myFunction('ntt_desc', this)">Description</button>
+        </span>
+        <div class="descbox" style="display: none;" id="ntt_desc">
             Proved an amusing number theoretic identity by counting the number of edges of a certain poset.   
         </div>
     </li>
     <li>
-        <a href="./High_School/Fullerenes.pdf" target="_blank">Fullerenes</a> <a style="cursor: pointer;" onclick='myFunction("full_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="full_desc">
+        <a href="./High_School/Fullerenes.pdf" target="_blank">Fullerenes</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="full_desc" onclick="myFunction('full_desc', this)">Description</button>
+        </span>
+        <div class="descbox" style="display: none;" id="full_desc">
             Wrote an article explaining why all fullerenes have exactly 12 pentagonal faces.
         </div>
     </li>
     <li>
-        <a href="./High_School/silicates.pdf" target="_blank">Silicates</a> <a style="cursor: pointer;" onclick='myFunction("sil_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="sil_desc">
+        <a href="./High_School/silicates.pdf" target="_blank">Silicates</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="sil_desc" onclick="myFunction('sil_desc', this)">Description</button>
+        </span>
+        <div class="descbox" style="display: none;" id="sil_desc">
             Calculated the exact formulae of various silicate polymers.
         </div>
     </li>
     <li>
-        <a href="./High_School/CopperCompoundColors.pdf" target="_blank">Copper Complexes</a> <a style="cursor: pointer;" onclick='myFunction("cop_desc")'><span style="font-family: sans-serif, 'Open Sans';color: #999;font-size: 15px;">(Description)</span></a><br>
-        <div style="border-radius:15px;-webkit-border-radius:15px;-moz-border-radius:15px;width:100%;float:center;display:none;font-size:medium;background-color:#f0ffff;margin-left:0;padding:10px;text-align:left;" id="cop_desc">
+        <a href="./High_School/CopperCompoundColors.pdf" target="_blank">Copper Complexes</a> 
+        <span class="resource-buttons">
+            <button type="button" class="resource-button resource-button--description" aria-expanded="false" aria-controls="cop_desc" onclick="myFunction('cop_desc', this)">Description</button>
+        </span>
+        <div class="descbox" style="display: none;" id="cop_desc">
             Verified the predictions of Crystal Field Theory regarding the colors of copper complexes.
         </div>
     </li>
@@ -173,13 +255,12 @@ Click on the links to get the PDFs, and click on the "Description" tag to get a 
 
 
 <script>
-    function myFunction(name) {
-      var x = document.getElementById(name);
-      if (x.style.display === "none") {
-        x.style.display = "block";
-      } else {
-        x.style.display = "none";
-      }
+    function myFunction(name, button) {
+      var panel = document.getElementById(name);
+      var expanded = button.getAttribute("aria-expanded") === "true";
+      panel.style.display = expanded ? "none" : "block";
+      button.setAttribute("aria-expanded", String(!expanded));
     }
 </script>
+
 
