@@ -17,9 +17,16 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: resource-buttons-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   mobile-and-first-load:
     runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.62.0-noble
+      options: --init --shm-size=1g
     timeout-minutes: 15
     steps:
       - name: Check out website
@@ -29,10 +36,8 @@ jobs:
         with:
           source: ./
           destination: ./_site
-      - name: Install browser checks
-        run: |
-          python -m pip install playwright==1.62.0
-          python -m playwright install --with-deps chromium webkit
+      - name: Install the matching Playwright client
+        run: python -m pip install --disable-pip-version-check playwright==1.62.0
       - name: Check mobile layout, controls, and cold-load styling
         run: python _checks/resource_buttons.py --site _site --output "$RUNNER_TEMP/resource-button-checks"
       - name: Save screenshots and measurements
