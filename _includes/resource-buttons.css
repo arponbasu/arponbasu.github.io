@@ -14,14 +14,17 @@
   box-sizing: border-box;
   max-width: 100%;
   margin: 0.1em 0.2em 0.1em 0;
-  padding: 0.08em 0.35em;
+  /* Balance the visible letters while retaining the compact 1.26em height. */
+  padding: 0.14em 0.35em 0.12em;
   border: 0;
   border-radius: 0.2em;
   background-color: var(--resource-button-bg, #5b6480);
   color: #fff;
   font: inherit;
+  font-family: sans-serif, 'Open Sans';
   font-size: 0.875em;
-  line-height: 1.1;
+  font-weight: 400;
+  line-height: 1;
   text-align: center;
   text-decoration: none;
   vertical-align: baseline;

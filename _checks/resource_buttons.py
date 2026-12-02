@@ -39,7 +39,7 @@ INSPECT = r'''() => {
     if(c.backgroundColor === 'rgba(0, 0, 0, 0)') problems.push('missing fill: '+el.textContent);
     if(parseFloat(c.borderRadius) < 2) problems.push('missing rounding: '+el.textContent);
     if(b.left < -.5 || b.right > innerWidth+.5 || b.left < p.left-.5 || b.right > p.right+.5) problems.push('overflow: '+el.textContent);
-    if(c.fontFamily !== getComputedStyle(el.parentElement).fontFamily) problems.push('typeface differs from text: '+el.textContent);
+    if(!/^sans-serif\s*,/i.test(c.fontFamily) || !c.fontFamily.includes('Open Sans')) problems.push('original sans-serif tag font missing: '+el.textContent);
     if(parseFloat(c.paddingTop)+parseFloat(c.paddingBottom) > parseFloat(c.fontSize)*.5 || parseFloat(c.minHeight) > parseFloat(c.fontSize)*1.5) problems.push('oversized tag: '+el.textContent);
     if(el.scrollWidth > el.clientWidth+1) problems.push('clipped label: '+el.textContent);
     return {label:el.textContent.trim(),color:c.color,background:c.backgroundColor,radius:c.borderRadius,font:c.fontFamily,height:Number(b.height.toFixed(2))};

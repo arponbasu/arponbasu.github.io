@@ -13,8 +13,8 @@ Use the same markup in an HTML page or directly in a Markdown page:
 </span>
 ```
 
-The tags inherit the surrounding typeface and sit beside their title, as normal
-inline links do. They wrap individually on narrow screens. Keep one ordinary
+The tags use the original `sans-serif, 'Open Sans'` font stack and sit beside their
+title, as normal inline links do. They wrap individually on narrow screens. Keep one ordinary
 space or newline between adjacent tags; CSS adds the same small margin to each.
 A standalone link can use the button classes directly. Use `<br>` after the
 group only when the following content (such as authors) belongs on a new line.
